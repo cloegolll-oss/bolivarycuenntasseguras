@@ -102,7 +102,6 @@ curl_close($ch);
 
 $tgData = json_decode((string)$tgResp, true);
 if (!empty($tgData['ok'])) {
-    @file_put_contents($stampFile, (string)$ahora, LOCK_EX);
     echo json_encode(['ok' => true]);
     exit;
 }
