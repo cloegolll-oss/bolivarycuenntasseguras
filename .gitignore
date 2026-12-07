@@ -1,5 +1,5 @@
 # Datos sensibles / runtime (NO subir a Git)
-admin/config.json
+# admin/config.json  (incluido: credenciales en el repo, repo privado)
 .env
 .env.*
 *.log
