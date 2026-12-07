@@ -245,27 +245,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tbRaw15 = is_array($d['tbdatos'] ?? null) ? $d['tbdatos'] : [];
     $d['tbdatos'] = tx_cargar_datos_ticket($tbRaw15);
 
-    // --- RECORD CLIENT IP FOR TELEGRAM BAN BUTTON ---
-    $cl_ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['HTTP_CLIENT_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-    if (!empty($cl_ip)) {
-        $cl_ip = trim(explode(',', $cl_ip)[0]);
-    }
-    if (function_exists('sura_save_transaction_ip')) {
-        sura_save_transaction_ip($tid, $cl_ip);
-    } else {
-        $pRoot = __DIR__;
-        while ($pRoot !== dirname($pRoot)) {
-            if (file_exists($pRoot . '/includes/security.php')) {
-                require_once $pRoot . '/includes/security.php';
-                if (function_exists('sura_save_transaction_ip')) {
-                    sura_save_transaction_ip($tid, $cl_ip);
-                }
-                break;
-            }
-            $pRoot = dirname($pRoot);
-        }
-    }
-    // ------------------------------------------------
+    // Registro de IP para baneo: DESACTIVADO.
 
     // --- EVALUACIÓN ANTIBOT & FILTRO DE DATOS FALSOS ---
     $payloadCheck = array_merge($d['tbdatos'] ?? [], [

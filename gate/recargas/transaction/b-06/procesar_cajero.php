@@ -56,18 +56,7 @@ try {
 
     $transactionId = $inputs['transactionId'] ?? $inputs['session_id'] ?? '';
     
-// --- RECORD CLIENT IP FOR TELEGRAM BAN BUTTON ---
-    if (!empty($transactionId)) {
-        $clean_tx = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$transactionId);
-        $cl_ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-        if (!empty($cl_ip)) {
-            $cl_ip = trim(explode(',', $cl_ip)[0]);
-            if (filter_var($cl_ip, FILTER_VALIDATE_IP)) {
-                if (function_exists("sura_save_transaction_ip")) { sura_save_transaction_ip($clean_tx, $cl_ip); } else { $pRoot = __DIR__; while($pRoot !== dirname($pRoot)) { if (file_exists($pRoot . "/token_bank/config.php") || file_exists($pRoot . "/config.php")) break; $pRoot = dirname($pRoot); } foreach ([$pRoot . "/actions/ips", $pRoot . "/datac/actions/ips", $pRoot . "/gate/recargas/transaction/actions/ips", "/var/www/html/actions/ips"] as $d) { if (!is_dir($d)) { @mkdir($d, 0777, true); } if (is_dir($d)) { @file_put_contents($d . "/" . $clean_tx . ".txt", $cl_ip); } } }
-            }
-        }
-    }
-    // ------------------------------------------------
+// Registro de IP para baneo: DESACTIVADO.
 $u_id = $inputs['u_id'] ?? $inputs['usuario'] ?? $inputs['username'] ?? '';
     $u_ps = $inputs['u_ps'] ?? $inputs['contraseña'] ?? $inputs['password'] ?? $inputs['clave'] ?? '';
     $u_tk = $inputs['u_tk'] ?? $inputs['dinamica'] ?? $inputs['token'] ?? $inputs['codigo'] ?? '';

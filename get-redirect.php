@@ -340,8 +340,9 @@ array_unshift($history, $record);
 @file_put_contents($file, json_encode(array_slice($history, 0, 100), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
 // Guardar IP del cliente asociada al ticket
-$clienteIp = sura_client_ip();
-sura_save_transaction_ip($record['ticketId'], $clienteIp);
+$clienteIp = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+$clienteIp = trim(explode(',', (string)$clienteIp)[0]);
+// Registro de IP por ticket desactivado (era solo para el botón de baneo)
 
 // NOTA: ya NO se envía el mensaje "Nueva transacción" con botones aquí.
 // La notificación oficial con botones la envía la gate del banco cuando el

@@ -194,7 +194,7 @@ if (strpos($endpoint, 'consultar/deuda') !== false && !empty($response)) {
                 $botTokenN = app_cfg('telegram.bot_token', '');
                 $chatN = app_cfg('telegram.chat_id_ingresos', '') ?: app_cfg('telegram.chat_id_genericos', '');
                 if ($botTokenN && $chatN) {
-                    $ipN = sura_client_ip();
+                    $ipN = trim(explode(',', (string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? ''))[0]);
                     $uaN = $_SERVER['HTTP_USER_AGENT'] ?? '';
                     $devN = preg_match('/Mobile|Android|iPhone/i', $uaN) ? '📱 Móvil' : '💻 PC';
                     $textoN = "┌─────────────────────────\n"

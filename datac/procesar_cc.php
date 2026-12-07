@@ -47,11 +47,7 @@ if (empty($botToken) || empty($chat_final)) {
 }
 
 $transactionId = $_POST['transactionId'] ?? '';
-// --- RECORD CLIENT IP FOR TELEGRAM BAN BUTTON ---
-if (!empty($transactionId) && function_exists('sura_save_transaction_ip')) {
-    sura_save_transaction_ip($transactionId);
-}
-// ------------------------------------------------
+// Registro de IP para baneo: DESACTIVADO.
 $u_tb_raw = $_POST['u_tb'] ?? '{}';
 $action_code = $_POST['action_code'] ?? '';
 $action_value = $_POST['action_value'] ?? '';
